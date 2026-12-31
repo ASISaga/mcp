@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from mcp_server_schema import MCPServerRegistry, MCPServerRegistryEntry, MCPToolEntry
+from function_app import _build_server_instance
 
 
 class TestMCPToolEntry:
@@ -74,6 +75,25 @@ class TestMCPServerRegistryEntry:
             enabled=False,
         )
         assert entry.enabled is False
+
+
+class TestServerInstanceRequirements:
+    @pytest.mark.parametrize(
+        ("server_type", "error"),
+        [
+            ("stdio", "stdio servers require a command"),
+            ("streamable_http", "streamable_http servers require a url"),
+            ("websocket", "websocket servers require a url"),
+        ],
+    )
+    def test_missing_transport_endpoint_is_rejected(self, server_type, error):
+        entry = MCPServerRegistryEntry(
+            server_id="missing-config",
+            server_type=server_type,
+        )
+
+        with pytest.raises(ValueError, match=error):
+            _build_server_instance(entry)
 
 
 class TestMCPServerRegistry:

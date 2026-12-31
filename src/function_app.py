@@ -91,22 +91,28 @@ def _build_server_instance(entry: MCPServerRegistryEntry) -> Any:
 
     server_type = entry.server_type.lower()
     if server_type == MCPTransportType.STDIO:
+        if not entry.command:
+            raise ValueError("stdio servers require a command")
         return MCPStdioTool(
-            command=entry.command or "python",
+            command=entry.command,
             args=entry.args,
             env=entry.env,
             tools=tools,
         )
     if server_type == MCPTransportType.STREAMABLE_HTTP:
+        if not entry.url:
+            raise ValueError("streamable_http servers require a url")
         return MCPStreamableHTTPTool(
-            url=entry.url or "",
+            url=entry.url,
             headers=entry.headers,
             gateway_url=entry.gateway_url,
             tools=tools,
         )
     if server_type == MCPTransportType.WEBSOCKET:
+        if not entry.url:
+            raise ValueError("websocket servers require a url")
         return MCPWebsocketTool(
-            url=entry.url or "",
+            url=entry.url,
             tools=tools,
         )
     raise ValueError(f"Unsupported server_type: {entry.server_type!r}")

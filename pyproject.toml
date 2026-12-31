@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=75.0.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "aos-mcp-servers"
@@ -11,15 +11,19 @@ license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 
 dependencies = [
-    "aos-kernel[azure]>=3.0.0",
     "azure-functions>=1.21.0",
+    "pydantic>=2.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
+    "pytest-cov>=7.1.0",
     "pylint>=3.0.0",
+]
+foundry = [
+    "aos-kernel[azure]>=3.0.0",
 ]
 
 [tool.setuptools.packages.find]
