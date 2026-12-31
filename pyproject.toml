@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=75.0.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "aos-mcp-servers"
@@ -19,6 +19,7 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
+    "pytest-cov>=7.1.0",
     "pylint>=3.0.0",
 ]
 
